@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Review Hub</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">📚 Book Review Hub</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section text-center text-light">
+    <h1>Discover & Review Your Favorite Books</h1>
+    <p>Browse, rate, and share your thoughts with the community</p>
+  </header>
+
+  <!-- Tabs -->
+  <div class="container mt-4">
+    <ul class="nav nav-tabs" id="hubTabs">
+      <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#books">Books</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#reviews">Reviews</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#sellers">Sellers</a></li>
+    </ul>
+
+    <div class="tab-content mt-3">
+      <!-- Books Tab -->
+      <div class="tab-pane fade show active" id="books">
+        <h3 class="mb-3">Books</h3>
+        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addBookModal">+ Add Book</button>
+        <div class="row" id="bookList">
+          <!-- Sample Book Card -->
+          <div class="col-md-4 mb-4">
+            <div class="card book-card shadow-sm">
+              <img src="assets/images/images_001.jpg" height="100%" width="100%" class="card-img-top" alt="Book Cover">
+              <div class="card-body">
+                <h5 class="card-title">The Great Gatsby</h5>
+                <p class="card-text">by F. Scott Fitzgerald</p>
+                <p class="card-text"><small class="text-muted">Seller: Penguin</small></p>
+                <p class="rating">⭐⭐⭐⭐☆</p>
+                <a href="#" class="btn btn-primary">Read Reviews</a>
+              </div>
+            </div>
+          </div>
+          <!-- More cards will be loaded dynamically -->
+        </div>
+      </div>
+
+      <!-- Reviews Tab -->
+      <div class="tab-pane fade" id="reviews">
+        <h3 class="mb-3">Latest Reviews</h3>
+        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addReviewModal">+ Add Review</button>
+        <div class="row" id="reviewList">
+          <!-- Sample Review Card -->
+          <div class="col-md-6 mb-4">
+            <div class="card review-card shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">1984</h5>
+                <h6 class="card-subtitle mb-2 text-muted">by George Orwell</h6>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="card-text">“A chilling dystopia that feels timeless. Brilliantly written!”</p>
+                <p class="text-muted"><small>Reviewed by Alice on Jan 25, 2026</small></p>
+              </div>
+            </div>
+          </div>
+          <!-- More reviews will load dynamically -->
+        </div>
+      </div>
+
+
+      <!-- Sellers Tab -->
+      <div class="tab-pane fade" id="sellers">
+        <h3 class="mb-3">Top Sellers</h3>
+        <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#addSellerModal">+ Add Seller</button>
+        <div class="row" id="sellerList">
+          <!-- Sample Seller Card -->
+          <div class="col-md-4 mb-4">
+            <div class="card seller-card shadow-sm">
+              <img src="assets/images/images_101.png" class="card-img-top" alt="Seller Logo">
+              <div class="card-body">
+                <h5 class="card-title">Penguin Books</h5>
+                <p class="card-text">Leading publisher with a wide range of classics and modern titles.</p>
+                <p class="text-muted"><small>Contact: info@penguin.com</small></p>
+              </div>
+            </div>
+          </div>
+          <!-- More sellers will load dynamically -->
+        </div>
+      </div>
+
+
+    <!-- Add Book Modal -->
+    <div class="modal fade" id="addBookModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form id="bookForm">
+            <div class="modal-header">
+              <h5 class="modal-title">Add Book</h5>
+            </div>
+            <div class="modal-body">
+              <input type="text" name="title" class="form-control mb-2" placeholder="Book Title" required>
+              <input type="text" name="author" class="form-control mb-2" placeholder="Author" required>
+              <select name="seller_id" class="form-control mb-2" required></select>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Review Modal -->
+    <div class="modal fade" id="addReviewModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form id="reviewForm">
+            <div class="modal-header">
+              <h5 class="modal-title">Add Review</h5>
+            </div>
+            <div class="modal-body">
+              <select name="book_id" class="form-control mb-2" required></select>
+              <input type="number" name="rating" class="form-control mb-2" min="1" max="5" required>
+              <textarea name="comment" class="form-control mb-2" placeholder="Your review..." required></textarea>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Seller Modal -->
+    <div class="modal fade" id="addSellerModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form id="sellerForm">
+            <div class="modal-header">
+              <h5 class="modal-title">Add Seller</h5>
+            </div>
+            <div class="modal-body">
+              <input type="text" name="name" class="form-control mb-2" placeholder="Seller Name" required>
+              <input type="text" name="contact" class="form-control mb-2" placeholder="Contact Info" required>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-primary">Add Seller</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light text-center py-3 mt-5">
+    <p>&copy; 2026 Book Review Hub | Built with ❤️ by Mohan</p>
+  </footer>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

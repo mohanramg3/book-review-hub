@@ -1,0 +1,72 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f4f9;
+}
+
+.hero-section {
+  background: linear-gradient(to right, #007bff, #6610f2);
+  padding: 60px 20px;
+  animation: fadeIn 1s ease-in;
+}
+
+.hero-section h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.book-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.review-card {
+  border-left: 5px solid #007bff;
+  transition: transform 0.3s;
+}
+.review-card:hover {
+  transform: scale(1.02);
+}
+
+.seller-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.seller-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+
+.rating {
+  color: #ffc107;
+  font-size: 1.2rem;
+}
+
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #007bff;
+  transition: width 0.3s;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.modal-content {
+  border-radius: 10px;
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
